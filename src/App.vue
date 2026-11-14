@@ -26,6 +26,10 @@ const copy = {
     desc:
       'Upscale images and videos entirely on your workstation. Built on Go, FFmpeg, ONNX Runtime, and TensorRT with Real-ESRGAN, BSRGAN, and CodeFormer restoration.',
     download: 'Download Release',
+    steam: 'View on Steam',
+    steamTitle: 'QualityScaler-Go is coming to Steam',
+    steamSchedule: 'Planned release · November 27, 2026 · 12:00 (UTC+8)',
+    steamBenefits: 'Easier installation. New versions arrive on Steam first.',
     github: 'Source Repository',
     comparisonTitle: 'Spatial detail recovery',
     comparisonCaption: 'Sample 0801 · Real-ESRGAN x4 · 200% output scale',
@@ -139,7 +143,7 @@ const copy = {
     ],
     downloadKicker: '05 / Releases',
     downloadTitle: 'Select your runtime distribution',
-    downloadDesc: 'Five Windows distributions tailored to specific hardware backends, plus Ubuntu support. Choose Full if you want runtime engine switching.',
+    downloadDesc: 'The Steam edition is coming soon, with easier installation and priority access to new versions. You can also choose from five Windows distributions tailored to specific hardware backends, plus Ubuntu support. Choose Full if you want runtime engine switching.',
     recommended: 'Default Choice',
     editions: [
       ['full', 'Full Distribution', 'Multi-engine runtime', 'Unified Windows package allowing live switching across all supported inference backends.', ['Engine switching', 'Auto fallback', 'Windows x64'], true],
@@ -155,7 +159,7 @@ const copy = {
     chineseManual: '阅读中文手册',
     supportKicker: 'Open Source Sustainability',
     supportTitle: 'Support independent local AI tooling',
-    supportDesc: 'QualityScaler-Go is maintained as free MIT-licensed software. Contributions directly fund hardware testing and release engineering.',
+    supportDesc: 'QualityScaler-Go is maintained as an MIT-licensed open-source project. Follow the Steam release or sponsor ongoing hardware testing and release engineering.',
     source: 'GitHub Repository',
     sponsor: 'Sponsor via Ko-fi',
   },
@@ -169,6 +173,10 @@ const copy = {
     desc:
       '在本地工作站完成图像与视频超分修复。基于 Go、FFmpeg、ONNX Runtime 与 TensorRT 构建，集成 Real-ESRGAN、BSRGAN 与 CodeFormer 模型管线。',
     download: '获取发行版',
+    steam: '查看 Steam 商店',
+    steamTitle: 'QualityScaler-Go 即将登陆 Steam',
+    steamSchedule: '计划上线 · 2026 年 11 月 27 日 · 12:00（UTC+8）',
+    steamBenefits: 'Steam 版安装更方便，新版本优先在 Steam 提供。',
     github: '访问源码仓库',
     comparisonTitle: '空域细节重建对比',
     comparisonCaption: '样本 0801 · Real-ESRGAN x4 · 200% 分辨率输出',
@@ -282,7 +290,7 @@ const copy = {
     ],
     downloadKicker: '05 / 发行版本',
     downloadTitle: '选择适配你硬件的运行环境包',
-    downloadDesc: '提供五种针对不同硬件后端编译的 Windows 发行版及部分 Ubuntu 支持。若不确定硬件配置，推荐选择 Full 全量版。',
+    downloadDesc: 'Steam 版即将推出，安装更方便，新版本优先在 Steam 提供。你也可以选择下方五种针对不同硬件后端编译的 Windows 发行版及部分 Ubuntu 支持。若不确定硬件配置，推荐选择 Full 全量版。',
     recommended: '推荐首选',
     editions: [
       ['full', 'Full 全量版', '多推理引擎动态切换', '集成完整运行时组件的 Windows 发行包，支持在可用推理引擎之间自由切换与自动兜底。', ['多引擎切换', '自动硬件检测', 'Windows x64'], true],
@@ -298,7 +306,7 @@ const copy = {
     chineseManual: '阅读中文手册 (ZH)',
     supportKicker: '开源持续维护',
     supportTitle: '支持独立本地 AI 工具的持续演进',
-    supportDesc: 'QualityScaler-Go 采用 MIT 协议完全免费开源。你的小额赞助将直接用于多硬件平台测试与版本维护。',
+    supportDesc: 'QualityScaler-Go 作为 MIT 协议开源项目持续维护。关注 Steam 发行，或通过赞助支持多硬件平台测试与版本维护。',
     source: 'GitHub 源码仓库',
     sponsor: '在 Ko-fi 赞助支持',
   },
@@ -309,6 +317,7 @@ const lang = ref<Lang>(routePath === '/en' || routePath.startsWith('/en/') ? 'en
 const theme = ref<Theme>(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light')
 const version = ref('v5.0.1-rc1')
 const downloadUrl = ref('https://github.com/Ling0727-ai/qs-go-website/releases/')
+const steamUrl = 'https://store.steampowered.com/app/5614770/'
 const terminalStep = ref(0)
 const activeTerminalTab = ref(0)
 const copiedTerminal = ref(false)
@@ -743,9 +752,9 @@ onBeforeUnmount(() => {
           <button class="lang-button" type="button" @click="toggleLang">
             {{ lang === 'en' ? 'ZH' : 'EN' }}
           </button>
-          <a class="nav-cta" :href="downloadUrl">
-            {{ t.download }}
-            <ArrowDownToLine :size="14" />
+          <a class="nav-cta" :href="steamUrl" target="_blank" rel="noopener noreferrer">
+            {{ t.steam }}
+            <ArrowUpRight :size="14" />
           </a>
         </div>
       </div>
@@ -754,6 +763,18 @@ onBeforeUnmount(() => {
     <main v-if="!isDocPage" id="top">
       <!-- HERO: Asymmetric Swiss Split Layout (Vertically Centered Columns) -->
       <section class="hero-section" aria-labelledby="hero-title">
+        <aside class="steam-launch" aria-labelledby="steam-launch-title">
+          <div>
+            <h2 id="steam-launch-title">{{ t.steamTitle }}</h2>
+            <p class="steam-benefits">{{ t.steamBenefits }}</p>
+            <p><time datetime="2026-11-27T12:00:00+08:00">{{ t.steamSchedule }}</time></p>
+          </div>
+          <a class="button button-primary" :href="steamUrl" target="_blank" rel="noopener noreferrer">
+            {{ t.steam }}
+            <ArrowUpRight :size="15" aria-hidden="true" />
+          </a>
+        </aside>
+
         <div class="hero-grid">
           <div class="hero-lead stagger-group">
             <div class="hero-status stagger-item" style="--stagger: 0">
@@ -1164,6 +1185,10 @@ onBeforeUnmount(() => {
         <span class="footer-meta">MIT License · Local AI Super-Resolution</span>
       </div>
       <div class="footer-links">
+        <a :href="steamUrl" target="_blank" rel="noopener noreferrer">
+          Steam
+          <ArrowUpRight :size="13" aria-hidden="true" />
+        </a>
         <a :href="lang === 'en' ? '/en/doc/' : '/doc/'">
           {{ lang === 'zh' ? t.chineseManual : t.englishManual }}
         </a>

@@ -15,7 +15,7 @@ const zhDocSources = ['public/doc/USER_MANUAL-zh_cn.md']
 const enDocSources = ['public/doc/USER_MANUAL-en.md']
 
 const [rootLastmod, zhDocLastmod, enDocLastmod] = await Promise.all([
-  gitLastmod(rootSources),
+  gitLastmod(rootSources).then(date => date < '2026-11-14' ? '2026-11-14' : date),
   gitLastmod(zhDocSources),
   gitLastmod(enDocSources),
 ])
@@ -26,8 +26,8 @@ const rootPages = [
     lang: 'zh-CN',
     canonical: `${siteUrl}/`,
     lastmod: rootLastmod,
-    title: 'QualityScaler-Go | 免费本地 AI 图片与视频超分辨率工具',
-    description: 'QualityScaler-Go 是免费的本地 AI 图片与视频超分辨率工具，支持 TensorRT、ONNX CUDA、人脸增强和批量处理，无需上传云端。',
+    title: 'QualityScaler-Go | 本地 AI 图片与视频超分 · 即将登陆 Steam',
+    description: 'QualityScaler-Go 本地 AI 图片与视频超分辨率工具，计划于 2026 年 11 月 27 日 12:00（UTC+8）登陆 Steam。Steam 版安装更方便，新版本优先在 Steam 提供。',
     alternateZh: `${siteUrl}/`,
     alternateEn: `${siteUrl}/en/`,
     content: rootContent('zh'),
@@ -37,8 +37,8 @@ const rootPages = [
     lang: 'en',
     canonical: `${siteUrl}/en/`,
     lastmod: rootLastmod,
-    title: 'QualityScaler-Go | Free local AI image and video upscaler',
-    description: 'QualityScaler-Go is a free local AI image and video upscaler with TensorRT, ONNX CUDA, face enhancement, batch processing, and no cloud uploads.',
+    title: 'QualityScaler-Go | Local AI image & video upscaler · Coming to Steam',
+    description: 'QualityScaler-Go is a local AI image and video upscaler. Planned Steam release on November 27, 2026 at 12:00 (UTC+8), with easier installation and new versions on Steam first.',
     alternateZh: `${siteUrl}/`,
     alternateEn: `${siteUrl}/en/`,
     content: rootContent('en'),
@@ -82,7 +82,6 @@ for (const page of rootPages) {
     image: `${siteUrl}/miao.png`,
     screenshot: `${siteUrl}/pic/0801_RealESR_Gx4_InputR-50_OutputR-100.jpg`,
     downloadUrl: 'https://github.com/Ling0727-ai/QualityScaler-go/releases',
-    isAccessibleForFree: true,
     featureList: [
       'Local image and video super-resolution',
       'Real-ESRGAN and BSRGAN restoration models',
@@ -92,8 +91,8 @@ for (const page of rootPages) {
     ],
     dateModified: page.lastmod,
     license: 'https://opensource.org/licenses/MIT',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     sameAs: [
+      'https://store.steampowered.com/app/5614770/',
       'https://github.com/Ling0727-ai/QualityScaler-go',
       'https://github.com/Ling0727-ai/qs-go-website',
       'https://ko-fi.com/lingxin07',
@@ -181,7 +180,8 @@ function rootContent(lang) {
   if (lang === 'en') {
     return `
       <main id="top">
-        <section><h1>QualityScaler-Go: local AI image and video upscaling</h1><p>QualityScaler-Go is a free, open-source desktop application for restoring and enlarging images and videos on your own Windows or Linux computer. It uses Real-ESRGAN, BSRGAN, and CodeFormer; source media stays local instead of being uploaded to a cloud service.</p></section>
+        <section><h1>QualityScaler-Go: local AI image and video upscaling</h1><p>QualityScaler-Go is an open-source desktop application for restoring and enlarging images and videos on your own Windows or Linux computer. It uses Real-ESRGAN, BSRGAN, and CodeFormer; source media stays local instead of being uploaded to a cloud service.</p></section>
+        <section><h2>Coming to Steam</h2><p>Planned release on <time datetime="2026-11-27T12:00:00+08:00">November 27, 2026 at 12:00 (UTC+8)</time>.</p><p>Easier installation. New versions arrive on Steam first.</p><p><a href="https://store.steampowered.com/app/5614770/" target="_blank" rel="noopener noreferrer">View on Steam</a></p></section>
         <section><h2>What QualityScaler-Go processes</h2><p>Choose individual images, videos, or folders for batch work. The video pipeline preserves the original audio and frame rate while it extracts frames, applies the selected model, and assembles the result. Use it for photo restoration, anime artwork, compressed footage, face enhancement, noise reduction, blur reduction, and 2x to 4x super-resolution.</p></section>
         <section><h2>Choose an edition for your hardware</h2><p>TensorRT editions target supported NVIDIA GPUs for maximum throughput. ONNX CUDA editions use CUDA where TensorRT is unavailable, while ONNX CPU editions provide a no-GPU fallback. The application can automatically fall back when a preferred accelerator or model cannot run on the current machine.</p></section>
         <section><h2>Models and processing controls</h2><p>Real-ESRGAN x4, Real-ESRGAN Anime, BSRGAN x2 and x4, Real-CUGAN v3 x2, x3 and x4, MSharpx4, CodeFormer, Face Enhance x4, SCUNet GAN, SCUNet PSNR, DeblurGAN v2, and IRCNN cover general restoration, anime, face enhancement, denoising, sharpening, and deblurring. Browse the <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">QualityScaler-Go model weights on Hugging Face</a>. The interface exposes model selection, scale, tile and VRAM-related controls, face enhancement, and memory or disk video-pipeline modes so that long videos can be balanced against available storage and GPU memory.</p></section>
@@ -192,7 +192,8 @@ function rootContent(lang) {
 
   return `
     <main id="top">
-      <section><h1>QualityScaler-Go：本地 AI 图片与视频超分辨率工具</h1><p>QualityScaler-Go 是免费的开源桌面软件，可在 Windows 或 Linux 本机修复和放大图片、视频。它使用 Real-ESRGAN、BSRGAN 与 CodeFormer，源文件无需上传至云端。</p></section>
+      <section><h1>QualityScaler-Go：本地 AI 图片与视频超分辨率工具</h1><p>QualityScaler-Go 是开源桌面软件，可在 Windows 或 Linux 本机修复和放大图片、视频。它使用 Real-ESRGAN、BSRGAN 与 CodeFormer，源文件无需上传至云端。</p></section>
+      <section><h2>即将登陆 Steam</h2><p>计划于 <time datetime="2026-11-27T12:00:00+08:00">2026 年 11 月 27 日 12:00（UTC+8）</time>上线。</p><p>Steam 版安装更方便，新版本优先在 Steam 提供。</p><p><a href="https://store.steampowered.com/app/5614770/" target="_blank" rel="noopener noreferrer">查看 Steam 商店</a></p></section>
       <section><h2>可处理的素材和任务</h2><p>支持选择单张图片、单个视频或文件夹批量处理。视频管线会在逐帧增强后重新合成，并保留原始音频和帧率。可用于照片修复、动漫图像、压缩视频、人脸增强、降噪、去模糊，以及 2x 至 4x 超分辨率。</p></section>
       <section><h2>按硬件选择加速版本</h2><p>TensorRT 版本面向兼容的 NVIDIA GPU，以获得更高吞吐；没有 TensorRT 环境时可选择 ONNX CUDA 版本；ONNX CPU 版本则提供不依赖独立显卡的回退方案。首选加速器或模型无法运行时，程序可自动回退以保持可用。</p></section>
       <section><h2>模型与处理控制</h2><p>Real-ESRGAN x4、Real-ESRGAN Anime、BSRGAN x2 与 x4、Real-CUGAN v3 x2/x3/x4、MSharpx4、CodeFormer、Face Enhance x4、SCUNet GAN、SCUNet PSNR、DeblurGAN v2 和 IRCNN，覆盖通用图像修复、动漫增强、人脸修复、降噪、锐化与去模糊。可在 <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Hugging Face 查看 QualityScaler-Go 模型权重</a>。界面提供模型、倍率、分块和显存相关设置，以及人脸增强、内存/磁盘视频管线等选项，便于根据显存和存储空间平衡长视频处理。</p></section>
