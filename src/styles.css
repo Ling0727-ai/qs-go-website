@@ -1464,6 +1464,63 @@ h1 .title-muted {
   overflow: hidden;
 }
 
+.edition-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.edition-choice {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 250px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+}
+
+.steam-choice {
+  border-color: var(--accent-border-strong);
+  background: var(--accent-surface);
+}
+
+.edition-choice-kicker {
+  margin-bottom: 8px;
+  color: var(--text-faint);
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.edition-choice h3 {
+  margin-bottom: 10px;
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.edition-choice-desc {
+  max-width: 52ch;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.edition-choice .button {
+  align-self: flex-start;
+}
+
+.runtime-section-head {
+  margin-top: 36px;
+  margin-bottom: 16px;
+}
+
+.runtime-section-head h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
 .release-row {
   display: grid;
   grid-template-columns: minmax(185px, 0.32fr) minmax(0, 0.43fr) minmax(130px, 0.25fr) auto;
@@ -2001,6 +2058,7 @@ h1 .title-muted {
   .spec-matrix,
   .pipeline-schematic,
   .pipeline-grid,
+  .edition-choice-grid,
   .dual-strip,
   .domain-switcher {
     grid-template-columns: 1fr;

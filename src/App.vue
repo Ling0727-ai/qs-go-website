@@ -24,12 +24,12 @@ const copy = {
     titleA: 'Local AI super-resolution.',
     titleB: 'Engineered for native throughput.',
     desc:
-      'Upscale images and videos entirely on your workstation. Built on Go, FFmpeg, ONNX Runtime, and TensorRT with Real-ESRGAN, BSRGAN, and CodeFormer restoration.',
-    download: 'Download Release',
+      'Upscale images and videos entirely on your workstation. Built on Go, FFmpeg, ONNX Runtime, and TensorRT, with Real-ESRGAN, BSRGAN, and dedicated face restoration.',
+    download: 'Download Free Trial',
     steam: 'View on Steam',
-    steamTitle: 'QualityScaler-Go is coming to Steam',
-    steamSchedule: 'Planned release · November 27, 2026 · 12:00 (UTC+8)',
-    steamBenefits: 'Easier installation. New versions arrive on Steam first.',
+    steamTitle: 'QualityScaler-Go is now visible on Steam',
+    steamSchedule: 'Store page public · Planned release November 27, 2026 · 12:00 (UTC+8)',
+    steamBenefits: 'The Steam edition is the full version, with easier installation, priority updates, and no blind watermark.',
     github: 'Source Repository',
     comparisonTitle: 'Spatial detail recovery',
     comparisonCaption: 'Sample 0801 · Real-ESRGAN x4 · 200% output scale',
@@ -86,7 +86,7 @@ const copy = {
     features: [
       ['01', 'Image Super-Resolution', '2×, 3×, and 4× spatial enhancement powered by Real-ESRGAN, BSRGAN, and Real-CUGAN architectures.', '2x / 3x / 4x'],
       ['02', 'Video Stream Processing', 'Frame-accurate AI restoration via FFmpeg while preserving source audio streams, timecodes, and container metadata.', 'FFmpeg I/O'],
-      ['03', 'CodeFormer Face Restoration', 'Automated facial region detection, dedicated neural reconstruction, and seamless spatial blending into the master frame.', 'CodeFormer'],
+      ['03', 'Dedicated Face Restoration', 'Detect faces and restore facial details with RestoreFormer++, VQFR v2, or Face DAT, then blend results into the upscaled frame.', 'RestoreFormer++ / VQFR v2'],
       ['04', 'Resilient Backend Fallback', 'Automatic execution routing from TensorRT to ONNX CUDA and ONNX CPU ensures uninterrupted runs across hardware.', 'TRT -> CUDA -> CPU'],
       ['05', 'Asynchronous Batch Queue', 'Drop directories or multi-file selections to pipeline decoding, GPU inference, and disk encoding without blocking.', 'Multi-file'],
       ['06', 'FP16 Tensor Acceleration', 'Half-precision execution minimizes VRAM footprint and doubles tensor core throughput with negligible perceptual loss.', 'Half Precision'],
@@ -131,8 +131,9 @@ const copy = {
         ['Real-CUGAN v3 x4', '4×', 'Maximum scale for 2D visual media'],
       ]],
       ['Facial Reconstruction', [
-        ['CodeFormer', '1×', 'Blind face restoration & fidelity blending'],
-        ['Face Enhance x4', '4×', 'Joint facial upscaling and detail synthesis'],
+        ['RestoreFormer++', '1×', 'Default face restoration model with natural detail recovery'],
+        ['VQFR v2', '1×', 'Face restoration with adjustable fidelity'],
+        ['Face DAT', '4×', 'Dedicated facial super-resolution'],
       ]],
       ['Denoising & Deblurring', [
         ['SCUNet GAN', '1×', 'Perceptual blind camera noise removal'],
@@ -142,8 +143,18 @@ const copy = {
       ]],
     ],
     downloadKicker: '05 / Releases',
-    downloadTitle: 'Select your runtime distribution',
-    downloadDesc: 'The Steam edition is coming soon, with easier installation and priority access to new versions. You can also choose from five Windows distributions tailored to specific hardware backends, plus Ubuntu support. Choose Full if you want runtime engine switching.',
+    downloadTitle: 'Choose your edition',
+    downloadDesc: 'Try the free edition or get the full version on Steam. The Steam store page is now public.',
+    trialTitle: 'Free Trial',
+    trialSubtitle: 'Download from GitHub',
+    trialDesc: 'Try the image and video enhancement workflow for free. Processed output includes a blind watermark. Choose a hardware package below to get started.',
+    trialAction: 'Download Free Trial',
+    steamEditionTitle: 'Steam Full Version',
+    steamEditionSubtitle: 'Steam store page is live',
+    steamEditionDesc: 'The full version has no blind watermark. Steam makes installation easier, and new versions are released on Steam first.',
+    steamAction: 'View Steam Store',
+    runtimeTitle: 'Free trial downloads by hardware',
+    runtimeDesc: 'Choose the Windows package for your inference hardware. The Full package lets you switch engines.',
     recommended: 'Default Choice',
     editions: [
       ['full', 'Full Distribution', 'Multi-engine runtime', 'Unified Windows package allowing live switching across all supported inference backends.', ['Engine switching', 'Auto fallback', 'Windows x64'], true],
@@ -171,12 +182,12 @@ const copy = {
     titleA: '本地 AI 超分辨率引擎，',
     titleB: '为原生硬件吞吐而构建。',
     desc:
-      '在本地工作站完成图像与视频超分修复。基于 Go、FFmpeg、ONNX Runtime 与 TensorRT 构建，集成 Real-ESRGAN、BSRGAN 与 CodeFormer 模型管线。',
-    download: '获取发行版',
+      '在本地工作站完成图像与视频超分修复。基于 Go、FFmpeg、ONNX Runtime 与 TensorRT 构建，集成 Real-ESRGAN、BSRGAN 与专用人脸修复模型。',
+    download: '免费下载体验版',
     steam: '查看 Steam 商店',
-    steamTitle: 'QualityScaler-Go 即将登陆 Steam',
-    steamSchedule: '计划上线 · 2026 年 11 月 27 日 · 12:00（UTC+8）',
-    steamBenefits: 'Steam 版安装更方便，新版本优先在 Steam 提供。',
+    steamTitle: 'QualityScaler-Go Steam 商店现已公开',
+    steamSchedule: '商店页面现已公开 · 计划 2026 年 11 月 27 日 12:00（UTC+8）上线。',
+    steamBenefits: 'Steam 正版无盲水印，安装更方便，新版本优先在 Steam 发布。',
     github: '访问源码仓库',
     comparisonTitle: '空域细节重建对比',
     comparisonCaption: '样本 0801 · Real-ESRGAN x4 · 200% 分辨率输出',
@@ -233,7 +244,7 @@ const copy = {
     features: [
       ['01', '图像超分辨率重建', '基于 Real-ESRGAN、BSRGAN 与 Real-CUGAN 架构，支持 2×、3×、4× 空域细节增强。', '2x / 3x / 4x'],
       ['02', '视频流逐帧处理', '通过 FFmpeg 进行逐帧 AI 重建，完整保留源视频音轨、时间码与容器格式元数据。', 'FFmpeg I/O'],
-      ['03', 'CodeFormer 人脸修复', '自动检测画面中的人脸区域，调用独立神经网络重建面部细节并平滑融合回原帧。', 'CodeFormer'],
+      ['03', '专用人脸修复模型', '自动检测人脸区域，使用 RestoreFormer++、VQFR v2 或 Face DAT 修复面部细节，并融合回超分画面。', 'RestoreFormer++ / VQFR v2'],
       ['04', '多级计算后端兜底', '遵循 TensorRT -> ONNX CUDA -> ONNX CPU 的自动降级策略，确保在不同硬件环境下稳定运行。', 'TRT -> CUDA -> CPU'],
       ['05', '异步批量任务队列', '支持直接拖入目录或多文件队列，解耦解码、GPU 推理与磁盘写入，保持管线满载运行。', 'Batch Queue'],
       ['06', 'FP16 半精度加速', '利用 TensorRT FP16 半精度推理显著降低显存占用并成倍提升吞吐量，兼顾效率与画质。', 'Half Precision'],
@@ -278,8 +289,9 @@ const copy = {
         ['Real-CUGAN v3 x4', '4×', '面向二维视觉媒体的四倍极限超分'],
       ]],
       ['面部结构重建', [
-        ['CodeFormer', '1×', '盲人脸修复与高保真五官特征融合'],
-        ['Face Enhance x4', '4×', '面部区域联合四倍超分与细节合成'],
+        ['RestoreFormer++', '1×', '默认人脸修复模型，自然重建面部细节'],
+        ['VQFR v2', '1×', '支持调节保真度的人脸修复模型'],
+        ['Face DAT', '4×', '专用人脸超分辨率重建'],
       ]],
       ['降噪与去模糊', [
         ['SCUNet GAN', '1×', '感知导向的相机盲噪点去除'],
@@ -289,8 +301,18 @@ const copy = {
       ]],
     ],
     downloadKicker: '05 / 发行版本',
-    downloadTitle: '选择适配你硬件的运行环境包',
-    downloadDesc: 'Steam 版即将推出，安装更方便，新版本优先在 Steam 提供。你也可以选择下方五种针对不同硬件后端编译的 Windows 发行版及部分 Ubuntu 支持。若不确定硬件配置，推荐选择 Full 全量版。',
+    downloadTitle: '选择获取版本',
+    downloadDesc: '可以免费下载体验版，也可以在 Steam 查看并获取正版。Steam 商店页面现已公开。',
+    trialTitle: '免费体验版',
+    trialSubtitle: '从 GitHub 下载',
+    trialDesc: '免费体验图片与视频增强流程。处理后的文件会带有盲水印。下方可按硬件选择对应安装包。',
+    trialAction: '下载免费体验版',
+    steamEditionTitle: 'Steam 正版',
+    steamEditionSubtitle: 'Steam 商店现已公开',
+    steamEditionDesc: '正版处理结果无盲水印。通过 Steam 安装更方便，新版本优先在 Steam 发布。',
+    steamAction: '查看 Steam 商店',
+    runtimeTitle: '免费体验版硬件安装包',
+    runtimeDesc: '根据推理硬件选择 Windows 安装包。如需在不同推理引擎间切换，可选择 Full 全量版。',
     recommended: '推荐首选',
     editions: [
       ['full', 'Full 全量版', '多推理引擎动态切换', '集成完整运行时组件的 Windows 发行包，支持在可用推理引擎之间自由切换与自动兜底。', ['多引擎切换', '自动硬件检测', 'Windows x64'], true],
@@ -792,7 +814,7 @@ onBeforeUnmount(() => {
             <p class="hero-copy stagger-item" style="--stagger: 2">{{ t.desc }}</p>
 
             <div class="hero-actions stagger-item" style="--stagger: 3">
-              <a class="button button-primary" :href="downloadUrl">
+              <a class="button button-primary" :href="downloadUrl" target="_blank" rel="noopener noreferrer">
                 {{ t.download }}
                 <ArrowDownToLine :size="15" />
               </a>
@@ -1081,6 +1103,36 @@ onBeforeUnmount(() => {
             </p>
             <h2>{{ t.downloadTitle }}</h2>
             <p class="section-desc">{{ t.downloadDesc }}</p>
+          </div>
+
+          <div class="edition-choice-grid section-body-reveal">
+            <article class="edition-choice trial-choice">
+              <div>
+                <p class="edition-choice-kicker">{{ t.trialSubtitle }}</p>
+                <h3>{{ t.trialTitle }}</h3>
+                <p class="edition-choice-desc">{{ t.trialDesc }}</p>
+              </div>
+              <a class="button button-secondary" :href="downloadUrl" target="_blank" rel="noopener noreferrer">
+                {{ t.trialAction }}
+                <ArrowDownToLine :size="14" aria-hidden="true" />
+              </a>
+            </article>
+            <article class="edition-choice steam-choice">
+              <div>
+                <p class="edition-choice-kicker">{{ t.steamEditionSubtitle }}</p>
+                <h3>{{ t.steamEditionTitle }}</h3>
+                <p class="edition-choice-desc">{{ t.steamEditionDesc }}</p>
+              </div>
+              <a class="button button-primary" :href="steamUrl" target="_blank" rel="noopener noreferrer">
+                {{ t.steamAction }}
+                <ArrowUpRight :size="14" aria-hidden="true" />
+              </a>
+            </article>
+          </div>
+
+          <div class="section-head runtime-section-head">
+            <h3>{{ t.runtimeTitle }}</h3>
+            <p class="section-desc">{{ t.runtimeDesc }}</p>
           </div>
 
           <div class="release-table section-body-reveal">

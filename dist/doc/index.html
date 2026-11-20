@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>QualityScaler-Go 用户手册 | 安装、模型与故障排查</title>
-    <meta name="description" content="QualityScaler-Go 中文用户手册：安装要求、CUDA 与 cuDNN 配置、AI 模型选择、显存设置、视频管线和常见问题排查。" />
+    <meta name="description" content="QualityScaler-Go 中文用户手册，涵盖 Windows 安装、版本选择、CUDA 与 cuDNN 配置、TensorRT 加速、模型选型、显存分块、Memory 与 Disk 视频管线、人脸增强和批量处理。提供显存不足、GPU 未生效、输出无声、画面接缝及启动异常的排查步骤，用于本地图片与视频超分修复。" />
     <meta name="robots" content="index, follow" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta property="og:title" content="QualityScaler-Go 用户手册 | 安装、模型与故障排查" />
-    <meta property="og:description" content="QualityScaler-Go 中文用户手册：安装要求、CUDA 与 cuDNN 配置、AI 模型选择、显存设置、视频管线和常见问题排查。" />
+    <meta property="og:description" content="QualityScaler-Go 中文用户手册，涵盖 Windows 安装、版本选择、CUDA 与 cuDNN 配置、TensorRT 加速、模型选型、显存分块、Memory 与 Disk 视频管线、人脸增强和批量处理。提供显存不足、GPU 未生效、输出无声、画面接缝及启动异常的排查步骤，用于本地图片与视频超分修复。" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://qualityscaler-go.lingxin.org/doc/" />
     <meta property="og:image" content="https://qualityscaler-go.lingxin.org/miao.png" />
@@ -58,24 +58,24 @@
       }
 
     </style>
-    <script type="module" crossorigin src="/assets/index-DxNTSEjS.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BXTWBezI.css">
+    <script type="module" crossorigin src="/assets/index-Dfa0Gdoj.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Dday1-bW.css">
 
     <link rel="canonical" href="https://qualityscaler-go.lingxin.org/doc/" />
     <link rel="alternate" hreflang="zh-CN" href="https://qualityscaler-go.lingxin.org/doc/" />
     <link rel="alternate" hreflang="en" href="https://qualityscaler-go.lingxin.org/en/doc/" />
     <link rel="alternate" hreflang="x-default" href="https://qualityscaler-go.lingxin.org/doc/" />
     <meta name="twitter:title" content="QualityScaler-Go 用户手册 | 安装、模型与故障排查" />
-    <meta name="twitter:description" content="QualityScaler-Go 中文用户手册：安装要求、CUDA 与 cuDNN 配置、AI 模型选择、显存设置、视频管线和常见问题排查。" />
+    <meta name="twitter:description" content="QualityScaler-Go 中文用户手册，涵盖 Windows 安装、版本选择、CUDA 与 cuDNN 配置、TensorRT 加速、模型选型、显存分块、Memory 与 Disk 视频管线、人脸增强和批量处理。提供显存不足、GPU 未生效、输出无声、画面接缝及启动异常的排查步骤，用于本地图片与视频超分修复。" />
     <meta name="twitter:image" content="https://qualityscaler-go.lingxin.org/miao.png" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"QualityScaler-Go 用户手册","description":"QualityScaler-Go 中文用户手册：安装要求、CUDA 与 cuDNN 配置、AI 模型选择、显存设置、视频管线和常见问题排查。","inLanguage":"zh-CN","url":"https://qualityscaler-go.lingxin.org/doc/","dateModified":"2026-08-06","author":{"@type":"Organization","name":"QualityScaler-Go contributors","url":"https://github.com/Ling0727-ai/QualityScaler-go"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"QualityScaler-Go 用户手册","description":"QualityScaler-Go 中文用户手册，涵盖 Windows 安装、版本选择、CUDA 与 cuDNN 配置、TensorRT 加速、模型选型、显存分块、Memory 与 Disk 视频管线、人脸增强和批量处理。提供显存不足、GPU 未生效、输出无声、画面接缝及启动异常的排查步骤，用于本地图片与视频超分修复。","inLanguage":"zh-CN","url":"https://qualityscaler-go.lingxin.org/doc/","dateModified":"2026-08-06","author":{"@type":"Organization","name":"QualityScaler-Go contributors","url":"https://github.com/Ling0727-ai/QualityScaler-go"}}</script>
   </head>
   <body>
     <div id="app">
     <div class="site-shell">
       <main class="doc-page">
         <aside class="doc-sidebar">
-          <nav aria-label="Documentation table of contents"><a class="toc-h2" href="#目录">目录</a><a class="toc-h2" href="#1-快速入门">1. 快速入门</a><a class="toc-h3" href="#11-基本操作流程">1.1 基本操作流程</a><a class="toc-h3" href="#12-界面概览">1.2 界面概览</a><a class="toc-h2" href="#2-环境要求">2. 环境要求</a><a class="toc-h3" href="#21-操作系统">2.1 操作系统</a><a class="toc-h3" href="#22-必装基础环境">2.2 必装基础环境</a><a class="toc-h3" href="#23-nvidia-gpu-加速环境">2.3 NVIDIA GPU 加速环境</a><a class="toc-h3" href="#24-各版本依赖汇总">2.4 各版本依赖汇总</a><a class="toc-h3" href="#25-依赖关系图">2.5 依赖关系图</a><a class="toc-h3" href="#26-环境验证清单">2.6 环境验证清单</a><a class="toc-h3" href="#27-常见环境坑">2.7 常见环境坑</a><a class="toc-h2" href="#3-版本选择指南">3. 版本选择指南</a><a class="toc-h3" href="#31-图片超分与视频超分的硬件要求">3.1 图片超分与视频超分的硬件要求</a><a class="toc-h2" href="#4-ai-模型详解">4. AI 模型详解</a><a class="toc-h3" href="#41-模型速查表">4.1 模型速查表</a><a class="toc-h3" href="#42-模型详细说明">4.2 模型详细说明</a><a class="toc-h3" href="#43-场景选型指南">4.3 场景选型指南</a><a class="toc-h2" href="#5-参数选项说明">5. 参数选项说明</a><a class="toc-h3" href="#51-ai-核心标签页">5.1 AI 核心标签页</a><a class="toc-h3" href="#52-性能与硬件标签页">5.2 性能与硬件标签页</a><a class="toc-h3" href="#53-图像处理标签页">5.3 图像处理标签页</a><a class="toc-h3" href="#54-视频处理标签页">5.4 视频处理标签页</a><a class="toc-h2" href="#6-显存分级与推荐配置">6. 显存分级与推荐配置</a><a class="toc-h3" href="#61-显存分级总览">6.1 显存分级总览</a><a class="toc-h3" href="#62-分级详解">6.2 分级详解</a><a class="toc-h3" href="#63-集成显卡--amd-显卡用户">6.3 集成显卡 / AMD 显卡用户</a><a class="toc-h2" href="#7-管线模式详解memory-vs-disk">7. 管线模式详解：Memory vs Disk</a><a class="toc-h3" href="#71-两种管线的架构差异">7.1 两种管线的架构差异</a><a class="toc-h3" href="#72-如何选择">7.2 如何选择</a><a class="toc-h3" href="#73--memory-管线卡死排查与解决">7.3 ⚠️ Memory 管线卡死排查与解决</a><a class="toc-h3" href="#74-memory-vs-disk-性能对比">7.4 Memory vs Disk 性能对比</a><a class="toc-h3" href="#75-div2k-兼容性测试记录">7.5 DIV2K 兼容性测试记录</a><a class="toc-h2" href="#8-人脸增强">8. 人脸增强</a><a class="toc-h3" href="#81-功能说明">8.1 功能说明</a><a class="toc-h3" href="#82-人脸模型">8.2 人脸模型</a><a class="toc-h3" href="#83-参数说明">8.3 参数说明</a><a class="toc-h3" href="#84-注意事项">8.4 注意事项</a><a class="toc-h2" href="#9-常见问题排查">9. 常见问题排查</a><a class="toc-h3" href="#91-处理速度太慢">9.1 处理速度太慢</a><a class="toc-h3" href="#92-显存不足-oom--程序崩溃">9.2 显存不足 (OOM) / 程序崩溃</a><a class="toc-h3" href="#93-输出视频没有声音">9.3 输出视频没有声音</a><a class="toc-h3" href="#94-画面出现网格状接缝">9.4 画面出现网格状接缝</a><a class="toc-h3" href="#95-ai-输出画面过于-塑料感">9.5 AI 输出画面过于 &quot;塑料感&quot;</a><a class="toc-h3" href="#96-程序启动后无响应白屏">9.6 程序启动后无响应/白屏</a><a class="toc-h2" href="#附录处理流水线全貌">附录：处理流水线全貌</a></nav>
+          <nav aria-label="Documentation table of contents"><a class="toc-h2" href="#目录">目录</a><a class="toc-h2" href="#1-快速入门">1. 快速入门</a><a class="toc-h3" href="#11-基本操作流程">1.1 基本操作流程</a><a class="toc-h3" href="#13-获取版本">1.3 获取版本</a><a class="toc-h3" href="#12-界面概览">1.2 界面概览</a><a class="toc-h2" href="#2-环境要求">2. 环境要求</a><a class="toc-h3" href="#21-操作系统">2.1 操作系统</a><a class="toc-h3" href="#22-必装基础环境">2.2 必装基础环境</a><a class="toc-h3" href="#23-nvidia-gpu-加速环境">2.3 NVIDIA GPU 加速环境</a><a class="toc-h3" href="#24-各版本依赖汇总">2.4 各版本依赖汇总</a><a class="toc-h3" href="#25-依赖关系图">2.5 依赖关系图</a><a class="toc-h3" href="#26-环境验证清单">2.6 环境验证清单</a><a class="toc-h3" href="#27-常见环境坑">2.7 常见环境坑</a><a class="toc-h2" href="#3-版本选择指南">3. 版本选择指南</a><a class="toc-h3" href="#31-图片超分与视频超分的硬件要求">3.1 图片超分与视频超分的硬件要求</a><a class="toc-h2" href="#4-ai-模型详解">4. AI 模型详解</a><a class="toc-h3" href="#41-模型速查表">4.1 模型速查表</a><a class="toc-h3" href="#42-模型详细说明">4.2 模型详细说明</a><a class="toc-h3" href="#43-场景选型指南">4.3 场景选型指南</a><a class="toc-h2" href="#5-参数选项说明">5. 参数选项说明</a><a class="toc-h3" href="#51-ai-核心标签页">5.1 AI 核心标签页</a><a class="toc-h3" href="#52-性能与硬件标签页">5.2 性能与硬件标签页</a><a class="toc-h3" href="#53-图像处理标签页">5.3 图像处理标签页</a><a class="toc-h3" href="#54-视频处理标签页">5.4 视频处理标签页</a><a class="toc-h2" href="#6-显存分级与推荐配置">6. 显存分级与推荐配置</a><a class="toc-h3" href="#61-显存分级总览">6.1 显存分级总览</a><a class="toc-h3" href="#62-分级详解">6.2 分级详解</a><a class="toc-h3" href="#63-集成显卡--amd-显卡用户">6.3 集成显卡 / AMD 显卡用户</a><a class="toc-h2" href="#7-管线模式详解memory-vs-disk">7. 管线模式详解：Memory vs Disk</a><a class="toc-h3" href="#71-两种管线的架构差异">7.1 两种管线的架构差异</a><a class="toc-h3" href="#72-如何选择">7.2 如何选择</a><a class="toc-h3" href="#73--memory-管线卡死排查与解决">7.3 ⚠️ Memory 管线卡死排查与解决</a><a class="toc-h3" href="#74-memory-vs-disk-性能对比">7.4 Memory vs Disk 性能对比</a><a class="toc-h3" href="#75-div2k-兼容性测试记录">7.5 DIV2K 兼容性测试记录</a><a class="toc-h2" href="#8-人脸增强">8. 人脸增强</a><a class="toc-h3" href="#81-功能说明">8.1 功能说明</a><a class="toc-h3" href="#82-人脸模型">8.2 人脸模型</a><a class="toc-h3" href="#83-参数说明">8.3 参数说明</a><a class="toc-h3" href="#84-注意事项">8.4 注意事项</a><a class="toc-h2" href="#9-常见问题排查">9. 常见问题排查</a><a class="toc-h3" href="#91-处理速度太慢">9.1 处理速度太慢</a><a class="toc-h3" href="#92-显存不足-oom--程序崩溃">9.2 显存不足 (OOM) / 程序崩溃</a><a class="toc-h3" href="#93-输出视频没有声音">9.3 输出视频没有声音</a><a class="toc-h3" href="#94-画面出现网格状接缝">9.4 画面出现网格状接缝</a><a class="toc-h3" href="#95-ai-输出画面过于-塑料感">9.5 AI 输出画面过于 &quot;塑料感&quot;</a><a class="toc-h3" href="#96-程序启动后无响应白屏">9.6 程序启动后无响应/白屏</a><a class="toc-h2" href="#附录处理流水线全貌">附录：处理流水线全貌</a></nav>
         </aside>
         <article class="doc-content"><div><h1 id="qualityscaler-go-用户操作手册">QualityScaler-Go 用户操作手册</h1>
 <blockquote>
@@ -103,6 +103,27 @@
 <li><strong>设置输出目录</strong> — 点击右侧「浏览」选择保存位置</li>
 <li><strong>开始处理</strong> — 点击「开始处理」按钮</li>
 </ol>
+<h3 id="13-获取版本">1.3 获取版本</h3>
+<p>QualityScaler-Go 提供免费体验版和 Steam 正版。Steam 商店页面现已公开，计划于 2026 年 11 月 27 日上线。</p>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>获取方式</th>
+<th>区别</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>免费体验版</strong></td>
+<td><a href="https://github.com/Ling0727-ai/qs-go-website/releases/">GitHub Releases</a></td>
+<td>可免费体验图片与视频处理，处理后的文件会写入盲水印。根据显卡选择对应硬件安装包。</td>
+</tr>
+<tr>
+<td><strong>Steam 正版</strong></td>
+<td><a href="https://store.steampowered.com/app/5614770/">Steam 商店</a></td>
+<td>处理结果不带盲水印。通过 Steam 安装更方便，新版本优先在 Steam 发布。</td>
+</tr>
+</tbody></table>
 <h3 id="12-界面概览">1.2 界面概览</h3>
 <table>
 <thead>
@@ -1381,16 +1402,22 @@ ls &quot;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v*\bin\cudnn_engines
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>codeformer</strong>（推荐）</td>
+<td><strong>RestoreFormer++</strong>（默认）</td>
 <td>固定 512×512</td>
-<td>🟢 最好</td>
-<td>Transformer 架构，修复效果自然</td>
+<td>推荐</td>
+<td>自然重建人脸细节，默认使用的修复模型</td>
 </tr>
 <tr>
-<td><strong>face_dat_x4</strong></td>
+<td><strong>VQFR v2</strong></td>
+<td>固定 512×512</td>
+<td>可调</td>
+<td>支持保真度权重，平衡修复强度与输入保留程度</td>
+</tr>
+<tr>
+<td><strong>Face DAT</strong></td>
 <td>4× 超分</td>
-<td>🟡 一般</td>
-<td>旧版模型，简单放大</td>
+<td>—</td>
+<td>面向人脸区域的专用超分模型</td>
 </tr>
 </tbody></table>
 <h3 id="83-参数说明">8.3 参数说明</h3>
@@ -1399,15 +1426,15 @@ ls &quot;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v*\bin\cudnn_engines
 <li><strong>开启</strong>: 融合前做颜色直方图匹配，消除人脸与背景的色调差异</li>
 <li><strong>关闭</strong>（默认）: 不做颜色匹配</li>
 </ul>
-<h4 id="保真度权重-000---100">保真度权重 (0.00 - 1.00)</h4>
-<p>控制人脸修复强度与原图保真度的平衡：</p>
+<h4 id="vqfr-v2-保真度权重-000---100">VQFR v2 保真度权重 (0.00 - 1.00)</h4>
+<p>控制 VQFR v2 人脸修复强度与原图保真度的平衡：</p>
 <ul>
 <li><strong>0.0</strong>: 最强修复，最清晰，但可能产生噪点/失真，远离原图</li>
 <li><strong>0.5</strong>（默认）: 平衡点，修复清晰同时保留自然感</li>
 <li><strong>1.0</strong>: 完全保留原图，不修复</li>
 </ul>
 <blockquote>
-<p>💡 推荐值：<strong>0.5~0.7</strong>。如果人脸出现扭曲或过度平滑，调高此值。</p>
+<p>💡 可从 <strong>0.5~0.7</strong> 开始调整。如果人脸出现扭曲或过度平滑，可提高保真度权重。RestoreFormer++ 和 Face DAT 不使用此参数。</p>
 </blockquote>
 <h3 id="84-注意事项">8.4 注意事项</h3>
 <ul>

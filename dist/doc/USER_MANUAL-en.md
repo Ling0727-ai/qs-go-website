@@ -27,6 +27,15 @@
 3. **Set Output Directory** — Click "Browse" on the right to choose where to save results.
 4. **Start Processing** — Click the "Start Processing" button.
 
+### 1.3 Editions
+
+QualityScaler-Go is available as a free trial and a full Steam edition. The Steam store page is public, with release planned for November 27, 2026.
+
+| Edition | Get it from | Difference |
+|---------|-------------|------------|
+| **Free Trial** | [GitHub Releases](https://github.com/Ling0727-ai/qs-go-website/releases/) | Try image and video processing for free. Processed output includes a blind watermark. Choose the hardware package that matches your GPU. |
+| **Steam Full Version** | [Steam Store](https://store.steampowered.com/app/5614770/) | Processed output has no blind watermark. Steam makes installation easier, and new versions are released on Steam first. |
+
 ### 1.2 Interface Overview
 
 | Area | Function |
@@ -721,8 +730,9 @@ Face enhancement performs dedicated detail restoration on face regions after sup
 
 | Model | Output Size | Quality | Description |
 |-------|-------------|---------|-------------|
-| **codeformer** (recommended) | Fixed 512×512 | 🟢 Best | Transformer architecture, natural restoration |
-| **face_dat_x4** | 4× super-resolution | 🟡 Average | Older model, simple upscaling |
+| **RestoreFormer++** (default) | Fixed 512×512 | Recommended | Natural facial detail recovery; selected by default |
+| **VQFR v2** | Fixed 512×512 | Adjustable | Fidelity weight balances restoration strength and input preservation |
+| **Face DAT** | 4× super-resolution | — | Dedicated super-resolution model for face regions |
 
 ### 8.3 Parameter Descriptions
 
@@ -730,13 +740,13 @@ Face enhancement performs dedicated detail restoration on face regions after sup
 - **On**: Performs color histogram matching before blending, eliminating tonal differences between face and background.
 - **Off** (default): No color matching.
 
-#### Fidelity Weight (0.00 - 1.00)
-Controls the balance between face restoration strength and original image fidelity:
+#### VQFR v2 Fidelity Weight (0.00 - 1.00)
+Controls the balance between VQFR v2 face restoration strength and original image fidelity:
 - **0.0**: Strongest restoration, clearest but may produce noise/artifacts, far from original.
 - **0.5** (default): Balance point, restores clarity while preserving natural feel.
 - **1.0**: Fully retains original, no restoration.
 
-> 💡 Recommended value: **0.5~0.7**. If faces appear distorted or over-smoothed, increase this value.
+> 💡 Start around **0.5–0.7**. Increase the value if faces look distorted or over-smoothed. RestoreFormer++ and Face DAT do not use this parameter.
 
 ### 8.4 Notes
 - Face enhancement requires approximately an additional **1-2GB VRAM**.
