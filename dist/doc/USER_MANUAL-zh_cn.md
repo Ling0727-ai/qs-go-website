@@ -29,12 +29,20 @@
 
 ### 1.3 获取版本
 
-QualityScaler-Go 提供免费体验版和 Steam 正版。Steam 商店页面现已公开，计划于 2026 年 11 月 27 日上线。
+QualityScaler-Go 正式版已在 Steam 上架，GitHub Releases 提供免费试用版。
 
 | 版本 | 获取方式 | 区别 |
 |------|----------|------|
-| **免费体验版** | [GitHub Releases](https://github.com/Ling0727-ai/qs-go-website/releases/) | 可免费体验图片与视频处理，处理后的文件会写入盲水印。根据显卡选择对应硬件安装包。 |
-| **Steam 正版** | [Steam 商店](https://store.steampowered.com/app/5614770/) | 处理结果不带盲水印。通过 Steam 安装更方便，新版本优先在 Steam 发布。 |
+| **Steam 正式版** | [在 Steam 获取正式版](https://store.steampowered.com/app/5614770/QualityScalerGo/) | 通过 Steam 安装，处理后的图片和视频无盲水印。 |
+| **免费试用版** | [在 GitHub 下载免费试用版](https://github.com/Ling0727-ai/qs-go-website/releases/) | 可免费体验图片与视频处理，处理后的文件会写入盲水印。根据硬件选择安装包。 |
+
+**在 Steam 中选择下载版本**
+
+Steam 默认安装 `full`，可在软件内手动切换推理引擎。如需下载专用版本，按以下步骤操作。
+
+1. 在 Steam 库中右键点击 **QualityScaler-Go**，选择「**属性**」。
+2. 在左侧菜单点击「**游戏版本及测试版**」。
+3. 勾选对应分支，Steam 就会下载该版本。各版本的硬件要求见[版本选择指南](#3-版本选择指南)。
 
 ### 1.2 界面概览
 

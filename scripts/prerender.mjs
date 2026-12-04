@@ -9,13 +9,15 @@ const siteUrl = 'https://qualityscaler-go.lingxin.org'
 const distDir = join(process.cwd(), 'dist')
 const publicDir = join(process.cwd(), 'public')
 const baseHtml = await readFile(join(distDir, 'index.html'), 'utf8')
-const fallbackLastmod = '2026-08-13'
-const rootSources = ['index.html', 'src/App.vue', 'src/styles.css']
+const homeContent = JSON.parse(await readFile(join(process.cwd(), 'src', 'home-content.json'), 'utf8'))
+const { steamUrl, trialUrl, steamBranches } = homeContent
+const contentLastmod = '2026-12-04'
+const rootSources = ['index.html', 'src/App.vue', 'src/home-content.json', 'src/styles.css', 'scripts/prerender.mjs']
 const zhDocSources = ['public/doc/USER_MANUAL-zh_cn.md']
 const enDocSources = ['public/doc/USER_MANUAL-en.md']
 
 const [rootLastmod, zhDocLastmod, enDocLastmod] = await Promise.all([
-  gitLastmod(rootSources).then(date => date < '2026-11-14' ? '2026-11-14' : date),
+  gitLastmod(rootSources),
   gitLastmod(zhDocSources),
   gitLastmod(enDocSources),
 ])
@@ -26,8 +28,8 @@ const rootPages = [
     lang: 'zh-CN',
     canonical: `${siteUrl}/`,
     lastmod: rootLastmod,
-    title: 'QualityScaler-Go | 免费体验版与 Steam 正版',
-    description: 'QualityScaler-Go 提供本地 AI 图片与视频超分。免费体验版可从 GitHub 下载，处理结果含盲水印；Steam 正版无盲水印，安装更方便，新版本优先发布。Steam 商店页面现已公开，计划 2026 年 11 月 27 日上线。',
+    title: homeContent.zh.metaTitle,
+    description: homeContent.zh.metaDescription,
     alternateZh: `${siteUrl}/`,
     alternateEn: `${siteUrl}/en/`,
     content: rootContent('zh'),
@@ -37,8 +39,8 @@ const rootPages = [
     lang: 'en',
     canonical: `${siteUrl}/en/`,
     lastmod: rootLastmod,
-    title: 'QualityScaler-Go | Free Trial and Steam Full Version',
-    description: 'Try QualityScaler-Go free from GitHub with a blind watermark on processed output, or get the Steam full version without a blind watermark. The Steam store page is public, with release planned for November 27, 2026.',
+    title: homeContent.en.metaTitle,
+    description: homeContent.en.metaDescription,
     alternateZh: `${siteUrl}/`,
     alternateEn: `${siteUrl}/en/`,
     content: rootContent('en'),
@@ -76,12 +78,13 @@ for (const page of rootPages) {
     '@type': 'SoftwareApplication',
     name: 'QualityScaler-Go',
     applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Windows, Linux',
+    operatingSystem: 'Windows 10, Windows 11',
+    inLanguage: page.lang,
     description: page.description,
     url: page.canonical,
     image: `${siteUrl}/miao.png`,
     screenshot: `${siteUrl}/pic/0801_RealESR_Gx4_InputR-50_OutputR-100.jpg`,
-    downloadUrl: 'https://github.com/Ling0727-ai/QualityScaler-go/releases',
+    downloadUrl: trialUrl,
     featureList: [
       'Local image and video super-resolution',
       'Real-ESRGAN and BSRGAN restoration models',
@@ -92,7 +95,7 @@ for (const page of rootPages) {
     dateModified: page.lastmod,
     license: 'https://opensource.org/licenses/MIT',
     sameAs: [
-      'https://store.steampowered.com/app/5614770/',
+      steamUrl,
       'https://github.com/Ling0727-ai/QualityScaler-go',
       'https://github.com/Ling0727-ai/qs-go-website',
       'https://ko-fi.com/lingxin07',
@@ -177,28 +180,36 @@ const notFound = renderPage({
 await writeFile(join(distDir, '404.html'), notFound)
 
 function rootContent(lang) {
+  const home = homeContent[lang]
+  const intro = `
+    <section><h1>QualityScaler-Go | ${escapeHtml(home.title)}</h1><p>${escapeHtml(home.summary)}</p></section>
+    <section id="features"><h2>${escapeHtml(home.featuresTitle)}</h2>${home.featuresIntro.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</section>
+    <section id="download"><h2>${escapeHtml(home.editionsTitle)}</h2>
+      <p>${escapeHtml(home.steamDesc)} <a href="${steamUrl}">${escapeHtml(home.steamAction)}</a></p>
+      <p>${escapeHtml(home.trialDesc)} <a href="${trialUrl}">${escapeHtml(home.trialAction)}</a></p>
+      <h3 id="steam-versions">${escapeHtml(home.steamVersionsTitle)}</h3>
+      <ol>${home.steamVersionSteps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
+      <ul>${steamBranches.map(branch => `<li><code>${escapeHtml(branch.id)}</code> · ${escapeHtml(branch[lang])}</li>`).join('')}</ul>
+    </section>`
+
   if (lang === 'en') {
     return `
       <main id="top">
-        <section><h1>QualityScaler-Go: local AI image and video upscaling</h1><p>QualityScaler-Go is an open-source desktop application for restoring and enlarging images and videos on your own Windows or Linux computer. It uses Real-ESRGAN, BSRGAN, RestoreFormer++, and VQFR v2; source media stays local instead of being uploaded to a cloud service.</p></section>
-        <section><h2>Free Trial and Steam Full Version</h2><p>The free trial is available from <a href="https://github.com/Ling0727-ai/qs-go-website/releases">GitHub Releases</a> and adds a blind watermark to processed output. The Steam full version has no blind watermark, is easier to install, and receives new versions first.</p><p>The Steam store page is public. Release is planned for <time datetime="2026-11-27T12:00:00+08:00">November 27, 2026 at 12:00 (UTC+8)</time>. <a href="https://store.steampowered.com/app/5614770/" target="_blank" rel="noopener noreferrer">View on Steam</a></p></section>
-        <section><h2>What QualityScaler-Go processes</h2><p>Choose individual images, videos, or folders for batch work. The video pipeline preserves the original audio and frame rate while it extracts frames, applies the selected model, and assembles the result. Use it for photo restoration, anime artwork, compressed footage, face enhancement, noise reduction, blur reduction, and 2x to 4x super-resolution.</p></section>
+        ${intro}
         <section><h2>Choose an edition for your hardware</h2><p>TensorRT editions target supported NVIDIA GPUs for maximum throughput. ONNX CUDA editions use CUDA where TensorRT is unavailable, while ONNX CPU editions provide a no-GPU fallback. The application can automatically fall back when a preferred accelerator or model cannot run on the current machine.</p></section>
         <section><h2>Models and processing controls</h2><p>Real-ESRGAN x4, Real-ESRGAN Anime, BSRGAN x2 and x4, Real-CUGAN v3 x2, x3 and x4, MSharpx4, RestoreFormer++, VQFR v2, Face DAT x4, SCUNet GAN, SCUNet PSNR, DeblurGAN v2, and IRCNN cover general restoration, anime, face enhancement, denoising, sharpening, and deblurring. Browse the <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">QualityScaler-Go model weights on Hugging Face</a>. The interface exposes model selection, scale, tile and VRAM-related controls, face enhancement, and memory or disk video-pipeline modes so that long videos can be balanced against available storage and GPU memory.</p></section>
-        <section><h2>Before downloading</h2><p>Review the installation requirements, edition guide, model descriptions, and troubleshooting steps in the manual. Release packages and source code are published on GitHub, where users can also report reproducible issues and verify the project license.</p></section>
-      <nav aria-label="Related QualityScaler-Go resources"><a href="/en/doc/">Read the complete user manual</a> · <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Browse model weights on Hugging Face</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go/releases">Download releases</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go">Browse source code</a> · <a href="/">中文页面</a></nav>
+        <section><h2>Before downloading</h2><p>Review the installation requirements, edition guide, model descriptions, and troubleshooting steps in the manual. The source repository hosts the MIT license and tracks reproducible issues.</p></section>
+        <nav aria-label="Related QualityScaler-Go resources"><a href="/en/doc/">Read the complete user manual</a> · <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Browse model weights on Hugging Face</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go">Browse source code</a> · <a href="/" hreflang="zh-CN" lang="zh-CN">中文页面</a></nav>
       </main>`
   }
 
   return `
     <main id="top">
-      <section><h1>QualityScaler-Go：本地 AI 图片与视频超分辨率工具</h1><p>QualityScaler-Go 是开源桌面软件，可在 Windows 或 Linux 本机修复和放大图片、视频。它使用 Real-ESRGAN、BSRGAN、RestoreFormer++ 与 VQFR v2，源文件无需上传至云端。</p></section>
-      <section><h2>免费体验版与 Steam 正版</h2><p><a href="https://github.com/Ling0727-ai/qs-go-website/releases">GitHub Releases 免费体验版</a>可体验图片和视频处理，处理后的文件会带有盲水印。Steam 正版无盲水印，安装更方便，新版本优先在 Steam 发布。</p><p>Steam 商店页面现已公开，计划于 <time datetime="2026-11-27T12:00:00+08:00">2026 年 11 月 27 日 12:00（UTC+8）</time>上线。<a href="https://store.steampowered.com/app/5614770/" target="_blank" rel="noopener noreferrer">查看 Steam 商店</a></p></section>
-      <section><h2>可处理的素材和任务</h2><p>支持选择单张图片、单个视频或文件夹批量处理。视频管线会在逐帧增强后重新合成，并保留原始音频和帧率。可用于照片修复、动漫图像、压缩视频、人脸增强、降噪、去模糊，以及 2x 至 4x 超分辨率。</p></section>
+      ${intro}
       <section><h2>按硬件选择加速版本</h2><p>TensorRT 版本面向兼容的 NVIDIA GPU，以获得更高吞吐；没有 TensorRT 环境时可选择 ONNX CUDA 版本；ONNX CPU 版本则提供不依赖独立显卡的回退方案。首选加速器或模型无法运行时，程序可自动回退以保持可用。</p></section>
       <section><h2>模型与处理控制</h2><p>Real-ESRGAN x4、Real-ESRGAN Anime、BSRGAN x2 与 x4、Real-CUGAN v3 x2/x3/x4、MSharpx4、RestoreFormer++、VQFR v2、Face DAT x4、SCUNet GAN、SCUNet PSNR、DeblurGAN v2 和 IRCNN，覆盖通用图像修复、动漫增强、人脸修复、降噪、锐化与去模糊。可在 <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Hugging Face 查看 QualityScaler-Go 模型权重</a>。界面提供模型、倍率、分块和显存相关设置，以及人脸增强、内存/磁盘视频管线等选项，便于根据显存和存储空间平衡长视频处理。</p></section>
-      <section><h2>下载前可查阅的资料</h2><p>用户手册说明安装要求、版本选择、模型用途和故障排查。发布包和完整源代码均在 GitHub 提供；用户可以核验许可证、下载版本或提交可复现的问题反馈。</p></section>
-      <nav aria-label="QualityScaler-Go 相关资源"><a href="/doc/">阅读完整用户手册</a> · <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">在 Hugging Face 查看模型权重</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go/releases">下载发布版本</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go">浏览源代码</a> · <a href="/en/">English</a></nav>
+      <section><h2>下载前可查阅的资料</h2><p>用户手册说明安装要求、版本选择、模型用途和故障排查。源码仓库提供 MIT 许可证，也可以在仓库提交可复现的问题。</p></section>
+      <nav aria-label="QualityScaler-Go 相关资源"><a href="/doc/">阅读完整用户手册</a> · <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">在 Hugging Face 查看模型权重</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go">浏览源代码</a> · <a href="/en/" hreflang="en" lang="en">English</a></nav>
     </main>`
 }
 
@@ -277,11 +288,11 @@ async function gitLastmod(paths) {
       cwd: process.cwd(),
     })
     const value = stdout.trim()
-    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value) && value > contentLastmod) return value
   } catch {
     // Fall back to the last known content change when git history is unavailable.
   }
-  return fallbackLastmod
+  return contentLastmod
 }
 
 function renderSitemap(pages) {

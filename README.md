@@ -14,9 +14,9 @@ QualityScaler-Go is a Windows desktop application for local AI image and video u
 
 ## Download
 
-Download the latest Windows packages from the [Releases page](https://github.com/Ling0727-ai/qs-go-website/releases).
+The [Steam full version](https://store.steampowered.com/app/5614770/QualityScalerGo/) is available for Windows 10 and 11 (64-bit) and exports media without a blind watermark. Download a [free trial package from GitHub Releases](https://github.com/Ling0727-ai/qs-go-website/releases/) to try local image and video enhancement. The trial embeds a blind watermark in processed output.
 
-Choose the backend that matches your machine:
+Choose a trial package that matches your hardware.
 
 | Package | Best for |
 | --- | --- |

@@ -18,9 +18,12 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <script>
       try {
-        document.documentElement.dataset.theme = localStorage.getItem('qs-site-theme') === 'dark' ? 'dark' : 'light'
+        var saved = localStorage.getItem('qs-site-theme')
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark')
       } catch {
-        document.documentElement.dataset.theme = 'light'
+        document.documentElement.dataset.theme =
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
       }
     </script>
     <style>
@@ -29,10 +32,18 @@
         margin: 0;
         min-width: 320px;
         min-height: 100%;
-        background: var(--bg, #f7f8fa);
-        color: var(--text-primary, #171b22);
+        background: var(--bg, #07090d);
+        color: var(--text-primary, #f1f5f9);
         font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
+      }
+
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme="dark"]),
+        html:not([data-theme="dark"]) body {
+          background: var(--bg, #f6f8fb);
+          color: var(--text-primary, #0f172a);
+        }
       }
 
       #app > main:not([class]) {
@@ -58,8 +69,8 @@
       }
 
     </style>
-    <script type="module" crossorigin src="/assets/index-Dfa0Gdoj.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Dday1-bW.css">
+    <script type="module" crossorigin src="/assets/index-CdCq0U6W.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CmXdSaDu.css">
 
     <link rel="canonical" href="https://qualityscaler-go.lingxin.org/doc/" />
     <link rel="alternate" hreflang="zh-CN" href="https://qualityscaler-go.lingxin.org/doc/" />
@@ -68,7 +79,7 @@
     <meta name="twitter:title" content="QualityScaler-Go 用户手册 | 安装、模型与故障排查" />
     <meta name="twitter:description" content="QualityScaler-Go 中文用户手册，涵盖 Windows 安装、版本选择、CUDA 与 cuDNN 配置、TensorRT 加速、模型选型、显存分块、Memory 与 Disk 视频管线、人脸增强和批量处理。提供显存不足、GPU 未生效、输出无声、画面接缝及启动异常的排查步骤，用于本地图片与视频超分修复。" />
     <meta name="twitter:image" content="https://qualityscaler-go.lingxin.org/miao.png" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"QualityScaler-Go 用户手册","description":"QualityScaler-Go 中文用户手册，涵盖 Windows 安装、版本选择、CUDA 与 cuDNN 配置、TensorRT 加速、模型选型、显存分块、Memory 与 Disk 视频管线、人脸增强和批量处理。提供显存不足、GPU 未生效、输出无声、画面接缝及启动异常的排查步骤，用于本地图片与视频超分修复。","inLanguage":"zh-CN","url":"https://qualityscaler-go.lingxin.org/doc/","dateModified":"2026-08-06","author":{"@type":"Organization","name":"QualityScaler-Go contributors","url":"https://github.com/Ling0727-ai/QualityScaler-go"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"QualityScaler-Go 用户手册","description":"QualityScaler-Go 中文用户手册，涵盖 Windows 安装、版本选择、CUDA 与 cuDNN 配置、TensorRT 加速、模型选型、显存分块、Memory 与 Disk 视频管线、人脸增强和批量处理。提供显存不足、GPU 未生效、输出无声、画面接缝及启动异常的排查步骤，用于本地图片与视频超分修复。","inLanguage":"zh-CN","url":"https://qualityscaler-go.lingxin.org/doc/","dateModified":"2026-12-04","author":{"@type":"Organization","name":"QualityScaler-Go contributors","url":"https://github.com/Ling0727-ai/QualityScaler-go"}}</script>
   </head>
   <body>
     <div id="app">
@@ -104,7 +115,7 @@
 <li><strong>开始处理</strong> — 点击「开始处理」按钮</li>
 </ol>
 <h3 id="13-获取版本">1.3 获取版本</h3>
-<p>QualityScaler-Go 提供免费体验版和 Steam 正版。Steam 商店页面现已公开，计划于 2026 年 11 月 27 日上线。</p>
+<p>QualityScaler-Go 正式版已在 Steam 上架，GitHub Releases 提供免费试用版。</p>
 <table>
 <thead>
 <tr>
@@ -114,16 +125,23 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>免费体验版</strong></td>
-<td><a href="https://github.com/Ling0727-ai/qs-go-website/releases/">GitHub Releases</a></td>
-<td>可免费体验图片与视频处理，处理后的文件会写入盲水印。根据显卡选择对应硬件安装包。</td>
+<td><strong>Steam 正式版</strong></td>
+<td><a href="https://store.steampowered.com/app/5614770/QualityScalerGo/">在 Steam 获取正式版</a></td>
+<td>通过 Steam 安装，处理后的图片和视频无盲水印。</td>
 </tr>
 <tr>
-<td><strong>Steam 正版</strong></td>
-<td><a href="https://store.steampowered.com/app/5614770/">Steam 商店</a></td>
-<td>处理结果不带盲水印。通过 Steam 安装更方便，新版本优先在 Steam 发布。</td>
+<td><strong>免费试用版</strong></td>
+<td><a href="https://github.com/Ling0727-ai/qs-go-website/releases/">在 GitHub 下载免费试用版</a></td>
+<td>可免费体验图片与视频处理，处理后的文件会写入盲水印。根据硬件选择安装包。</td>
 </tr>
 </tbody></table>
+<p><strong>在 Steam 中选择下载版本</strong></p>
+<p>Steam 默认安装 <code>full</code>，可在软件内手动切换推理引擎。如需下载专用版本，按以下步骤操作。</p>
+<ol>
+<li>在 Steam 库中右键点击 <strong>QualityScaler-Go</strong>，选择「<strong>属性</strong>」。</li>
+<li>在左侧菜单点击「<strong>游戏版本及测试版</strong>」。</li>
+<li>勾选对应分支，Steam 就会下载该版本。各版本的硬件要求见<a href="#3-%E7%89%88%E6%9C%AC%E9%80%89%E6%8B%A9%E6%8C%87%E5%8D%97">版本选择指南</a>。</li>
+</ol>
 <h3 id="12-界面概览">1.2 界面概览</h3>
 <table>
 <thead>

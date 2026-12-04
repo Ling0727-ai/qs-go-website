@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>QualityScaler-Go | 免费体验版与 Steam 正版</title>
-    <meta name="description" content="QualityScaler-Go 提供本地 AI 图片与视频超分。免费体验版可从 GitHub 下载，处理结果含盲水印；Steam 正版无盲水印，安装更方便，新版本优先发布。Steam 商店页面现已公开，计划 2026 年 11 月 27 日上线。" />
+    <title>QualityScaler-Go｜Windows 本地 AI 图片放大与视频超分软件</title>
+    <meta name="description" content="QualityScaler-Go 是 Windows 本地 AI 图片放大与视频超分软件，支持老照片修复、人脸增强、降噪、去模糊和批量处理。Steam 正式版已上架，GitHub 提供免费试用版。" />
     <meta name="robots" content="index, follow" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta property="og:title" content="QualityScaler-Go | 免费体验版与 Steam 正版" />
-    <meta property="og:description" content="QualityScaler-Go 提供本地 AI 图片与视频超分。免费体验版可从 GitHub 下载，处理结果含盲水印；Steam 正版无盲水印，安装更方便，新版本优先发布。Steam 商店页面现已公开，计划 2026 年 11 月 27 日上线。" />
+    <meta property="og:title" content="QualityScaler-Go｜Windows 本地 AI 图片放大与视频超分软件" />
+    <meta property="og:description" content="QualityScaler-Go 是 Windows 本地 AI 图片放大与视频超分软件，支持老照片修复、人脸增强、降噪、去模糊和批量处理。Steam 正式版已上架，GitHub 提供免费试用版。" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://qualityscaler-go.lingxin.org/" />
     <meta property="og:image" content="https://qualityscaler-go.lingxin.org/miao.png" />
@@ -18,9 +18,12 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <script>
       try {
-        document.documentElement.dataset.theme = localStorage.getItem('qs-site-theme') === 'dark' ? 'dark' : 'light'
+        var saved = localStorage.getItem('qs-site-theme')
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+        document.documentElement.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark')
       } catch {
-        document.documentElement.dataset.theme = 'light'
+        document.documentElement.dataset.theme =
+          window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
       }
     </script>
     <style>
@@ -29,10 +32,18 @@
         margin: 0;
         min-width: 320px;
         min-height: 100%;
-        background: var(--bg, #f7f8fa);
-        color: var(--text-primary, #171b22);
+        background: var(--bg, #07090d);
+        color: var(--text-primary, #f1f5f9);
         font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
         -webkit-font-smoothing: antialiased;
+      }
+
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme="dark"]),
+        html:not([data-theme="dark"]) body {
+          background: var(--bg, #f6f8fb);
+          color: var(--text-primary, #0f172a);
+        }
       }
 
       #app > main:not([class]) {
@@ -58,28 +69,35 @@
       }
 
     </style>
-    <script type="module" crossorigin src="/assets/index-Dfa0Gdoj.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Dday1-bW.css">
+    <script type="module" crossorigin src="/assets/index-CdCq0U6W.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CmXdSaDu.css">
 
     <link rel="canonical" href="https://qualityscaler-go.lingxin.org/" />
     <link rel="alternate" hreflang="zh-CN" href="https://qualityscaler-go.lingxin.org/" />
     <link rel="alternate" hreflang="en" href="https://qualityscaler-go.lingxin.org/en/" />
     <link rel="alternate" hreflang="x-default" href="https://qualityscaler-go.lingxin.org/" />
-    <meta name="twitter:title" content="QualityScaler-Go | 免费体验版与 Steam 正版" />
-    <meta name="twitter:description" content="QualityScaler-Go 提供本地 AI 图片与视频超分。免费体验版可从 GitHub 下载，处理结果含盲水印；Steam 正版无盲水印，安装更方便，新版本优先发布。Steam 商店页面现已公开，计划 2026 年 11 月 27 日上线。" />
+    <meta name="twitter:title" content="QualityScaler-Go｜Windows 本地 AI 图片放大与视频超分软件" />
+    <meta name="twitter:description" content="QualityScaler-Go 是 Windows 本地 AI 图片放大与视频超分软件，支持老照片修复、人脸增强、降噪、去模糊和批量处理。Steam 正式版已上架，GitHub 提供免费试用版。" />
     <meta name="twitter:image" content="https://qualityscaler-go.lingxin.org/miao.png" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QualityScaler-Go","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Linux","description":"QualityScaler-Go 提供本地 AI 图片与视频超分。免费体验版可从 GitHub 下载，处理结果含盲水印；Steam 正版无盲水印，安装更方便，新版本优先发布。Steam 商店页面现已公开，计划 2026 年 11 月 27 日上线。","url":"https://qualityscaler-go.lingxin.org/","image":"https://qualityscaler-go.lingxin.org/miao.png","screenshot":"https://qualityscaler-go.lingxin.org/pic/0801_RealESR_Gx4_InputR-50_OutputR-100.jpg","downloadUrl":"https://github.com/Ling0727-ai/QualityScaler-go/releases","featureList":["Local image and video super-resolution","Real-ESRGAN and BSRGAN restoration models","Face restoration with RestoreFormer++, VQFR v2, and Face DAT","TensorRT, ONNX CUDA, and ONNX CPU editions","Batch processing with preserved video audio and frame rate"],"dateModified":"2026-11-14","license":"https://opensource.org/licenses/MIT","sameAs":["https://store.steampowered.com/app/5614770/","https://github.com/Ling0727-ai/QualityScaler-go","https://github.com/Ling0727-ai/qs-go-website","https://ko-fi.com/lingxin07"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QualityScaler-Go","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11","inLanguage":"zh-CN","description":"QualityScaler-Go 是 Windows 本地 AI 图片放大与视频超分软件，支持老照片修复、人脸增强、降噪、去模糊和批量处理。Steam 正式版已上架，GitHub 提供免费试用版。","url":"https://qualityscaler-go.lingxin.org/","image":"https://qualityscaler-go.lingxin.org/miao.png","screenshot":"https://qualityscaler-go.lingxin.org/pic/0801_RealESR_Gx4_InputR-50_OutputR-100.jpg","downloadUrl":"https://github.com/Ling0727-ai/qs-go-website/releases/","featureList":["Local image and video super-resolution","Real-ESRGAN and BSRGAN restoration models","Face restoration with RestoreFormer++, VQFR v2, and Face DAT","TensorRT, ONNX CUDA, and ONNX CPU editions","Batch processing with preserved video audio and frame rate"],"dateModified":"2026-12-04","license":"https://opensource.org/licenses/MIT","sameAs":["https://store.steampowered.com/app/5614770/QualityScalerGo/","https://github.com/Ling0727-ai/QualityScaler-go","https://github.com/Ling0727-ai/qs-go-website","https://ko-fi.com/lingxin07"]}</script>
   </head>
   <body>
     <div id="app">
     <main id="top">
-      <section><h1>QualityScaler-Go：本地 AI 图片与视频超分辨率工具</h1><p>QualityScaler-Go 是开源桌面软件，可在 Windows 或 Linux 本机修复和放大图片、视频。它使用 Real-ESRGAN、BSRGAN、RestoreFormer++ 与 VQFR v2，源文件无需上传至云端。</p></section>
-      <section><h2>免费体验版与 Steam 正版</h2><p><a href="https://github.com/Ling0727-ai/qs-go-website/releases">GitHub Releases 免费体验版</a>可体验图片和视频处理，处理后的文件会带有盲水印。Steam 正版无盲水印，安装更方便，新版本优先在 Steam 发布。</p><p>Steam 商店页面现已公开，计划于 <time datetime="2026-11-27T12:00:00+08:00">2026 年 11 月 27 日 12:00（UTC+8）</time>上线。<a href="https://store.steampowered.com/app/5614770/" target="_blank" rel="noopener noreferrer">查看 Steam 商店</a></p></section>
-      <section><h2>可处理的素材和任务</h2><p>支持选择单张图片、单个视频或文件夹批量处理。视频管线会在逐帧增强后重新合成，并保留原始音频和帧率。可用于照片修复、动漫图像、压缩视频、人脸增强、降噪、去模糊，以及 2x 至 4x 超分辨率。</p></section>
+
+    <section><h1>QualityScaler-Go | AI 图片放大与视频超分</h1><p>QualityScaler-Go 是一款在 Windows 本地运行的 AI 图片与视频超分软件。它可以放大低分辨率照片、动漫插画和视频，减轻噪点与模糊，修复人脸细节。处理在你的电脑上完成，素材无需上传云端。</p></section>
+    <section id="features"><h2>放大与修复照片、插画和视频</h2><p>Real-ESRGAN 和 BSRGAN 适合修复照片与压缩图片，Real-CUGAN 适合动漫与插画，RestoreFormer++ 和 VQFR v2 可用于人像修复。不同超分模型提供 2 倍、3 倍或 4 倍放大。</p><p>可拖入多个文件或整个文件夹批量处理。视频通过 FFmpeg 逐帧增强并保留原音轨。没有兼容显卡可使用 ONNX CPU，兼容的 NVIDIA 显卡可用 ONNX CUDA 或 TensorRT 加速。</p></section>
+    <section id="download"><h2>Steam 正式版与 GitHub 免费试用版</h2>
+      <p>Steam 正式版已上架，适用于 64 位 Windows 10 和 11。通过 Steam 安装，处理后的图片和视频无盲水印。 <a href="https://store.steampowered.com/app/5614770/QualityScalerGo/">在 Steam 获取正式版</a></p>
+      <p>在 GitHub Releases 下载 Windows 试用安装包，即可体验图片和视频增强。试用版会在处理后的文件中嵌入盲水印。 <a href="https://github.com/Ling0727-ai/qs-go-website/releases/">在 GitHub 下载免费试用版</a></p>
+      <h3 id="steam-versions">在 Steam 中选择下载版本</h3>
+      <ol><li>在 Steam 库中右键点击 QualityScaler-Go，选择「属性」。</li><li>在左侧菜单点击「游戏版本及测试版」。</li><li>如需专用版本，勾选对应分支，Steam 就会下载该版本。</li></ol>
+      <ul><li><code>full</code> · Steam 默认版本，可在软件内手动切换推理引擎。</li><li><code>onnx-cpu</code> · 使用 CPU 推理，无需显卡加速。</li><li><code>onnx-cuda</code> · 适合支持 CUDA 的 NVIDIA 显卡。</li><li><code>onnx-directml</code> · 适合支持 DirectML 的 AMD 或 Intel 显卡。</li><li><code>tensorrt-gpu</code> · 适合支持 TensorRT 的 NVIDIA 显卡。</li></ul>
+    </section>
       <section><h2>按硬件选择加速版本</h2><p>TensorRT 版本面向兼容的 NVIDIA GPU，以获得更高吞吐；没有 TensorRT 环境时可选择 ONNX CUDA 版本；ONNX CPU 版本则提供不依赖独立显卡的回退方案。首选加速器或模型无法运行时，程序可自动回退以保持可用。</p></section>
       <section><h2>模型与处理控制</h2><p>Real-ESRGAN x4、Real-ESRGAN Anime、BSRGAN x2 与 x4、Real-CUGAN v3 x2/x3/x4、MSharpx4、RestoreFormer++、VQFR v2、Face DAT x4、SCUNet GAN、SCUNet PSNR、DeblurGAN v2 和 IRCNN，覆盖通用图像修复、动漫增强、人脸修复、降噪、锐化与去模糊。可在 <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Hugging Face 查看 QualityScaler-Go 模型权重</a>。界面提供模型、倍率、分块和显存相关设置，以及人脸增强、内存/磁盘视频管线等选项，便于根据显存和存储空间平衡长视频处理。</p></section>
-      <section><h2>下载前可查阅的资料</h2><p>用户手册说明安装要求、版本选择、模型用途和故障排查。发布包和完整源代码均在 GitHub 提供；用户可以核验许可证、下载版本或提交可复现的问题反馈。</p></section>
-      <nav aria-label="QualityScaler-Go 相关资源"><a href="/doc/">阅读完整用户手册</a> · <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">在 Hugging Face 查看模型权重</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go/releases">下载发布版本</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go">浏览源代码</a> · <a href="/en/">English</a></nav>
+      <section><h2>下载前可查阅的资料</h2><p>用户手册说明安装要求、版本选择、模型用途和故障排查。源码仓库提供 MIT 许可证，也可以在仓库提交可复现的问题。</p></section>
+      <nav aria-label="QualityScaler-Go 相关资源"><a href="/doc/">阅读完整用户手册</a> · <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">在 Hugging Face 查看模型权重</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go">浏览源代码</a> · <a href="/en/" hreflang="en" lang="en">English</a></nav>
     </main></div>
   </body>
 </html>

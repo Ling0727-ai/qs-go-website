@@ -1,0 +1,57 @@
+{
+  "steamUrl": "https://store.steampowered.com/app/5614770/QualityScalerGo/",
+  "trialUrl": "https://github.com/Ling0727-ai/qs-go-website/releases/",
+  "steamBranches": [
+    { "id": "full", "en": "Default Steam version. Switch between inference engines in the app.", "zh": "Steam 默认版本，可在软件内手动切换推理引擎。" },
+    { "id": "onnx-cpu", "en": "Run on the CPU without GPU acceleration.", "zh": "使用 CPU 推理，无需显卡加速。" },
+    { "id": "onnx-cuda", "en": "Use CUDA acceleration on a compatible NVIDIA GPU.", "zh": "适合支持 CUDA 的 NVIDIA 显卡。" },
+    { "id": "onnx-directml", "en": "Use DirectML acceleration on a compatible AMD or Intel GPU.", "zh": "适合支持 DirectML 的 AMD 或 Intel 显卡。" },
+    { "id": "tensorrt-gpu", "en": "Use TensorRT acceleration on a compatible NVIDIA GPU.", "zh": "适合支持 TensorRT 的 NVIDIA 显卡。" }
+  ],
+  "en": {
+    "metaTitle": "QualityScaler-Go | Local AI Image & Video Upscaler for Windows",
+    "metaDescription": "Upscale images and videos on Windows with local AI. Reduce noise, deblur, restore faces, and batch process files. Get the Steam full version or free trial.",
+    "title": "AI image and video upscaling",
+    "subtitle": "Runs locally on Windows.",
+    "summary": "QualityScaler-Go is a Windows desktop app for AI image and video upscaling. Enlarge low-resolution photos, anime artwork, and videos, reduce noise and blur, and restore facial detail. Processing runs on your computer, so your media stays local.",
+    "featuresTitle": "Upscale and restore photos, artwork, and video",
+    "featuresIntro": [
+      "Use Real-ESRGAN or BSRGAN for photos and compressed images, Real-CUGAN for anime and illustrations, or RestoreFormer++ and VQFR v2 to restore faces. Upscaling models offer 2×, 3×, or 4× enlargement depending on the model.",
+      "Drag in files or folders to process a batch. The FFmpeg video pipeline enhances frames and keeps the source audio. Use ONNX CPU if you lack a supported GPU, or ONNX CUDA or TensorRT on a compatible NVIDIA GPU."
+    ],
+    "editionsTitle": "Steam Full Version and GitHub Free Trial",
+    "steamAction": "Get the Full Version on Steam",
+    "steamDesc": "The full version is now available on Steam for Windows 10 and 11 (64-bit). Install through Steam and export photos and videos without a blind watermark.",
+    "steamVersionsTitle": "Choose a version in Steam",
+    "steamVersionSteps": [
+      "In your Steam Library, right-click QualityScaler-Go and choose Properties.",
+      "In the left sidebar, select Game Versions & Betas.",
+      "To install a hardware-specific version, select its branch and Steam will download it."
+    ],
+    "trialAction": "Download Free Trial on GitHub",
+    "trialDesc": "Download a Windows trial package from GitHub Releases to try image and video enhancement. The trial embeds a blind watermark in processed output."
+  },
+  "zh": {
+    "metaTitle": "QualityScaler-Go｜Windows 本地 AI 图片放大与视频超分软件",
+    "metaDescription": "QualityScaler-Go 是 Windows 本地 AI 图片放大与视频超分软件，支持老照片修复、人脸增强、降噪、去模糊和批量处理。Steam 正式版已上架，GitHub 提供免费试用版。",
+    "title": "AI 图片放大与视频超分",
+    "subtitle": "在 Windows 本地处理。",
+    "summary": "QualityScaler-Go 是一款在 Windows 本地运行的 AI 图片与视频超分软件。它可以放大低分辨率照片、动漫插画和视频，减轻噪点与模糊，修复人脸细节。处理在你的电脑上完成，素材无需上传云端。",
+    "featuresTitle": "放大与修复照片、插画和视频",
+    "featuresIntro": [
+      "Real-ESRGAN 和 BSRGAN 适合修复照片与压缩图片，Real-CUGAN 适合动漫与插画，RestoreFormer++ 和 VQFR v2 可用于人像修复。不同超分模型提供 2 倍、3 倍或 4 倍放大。",
+      "可拖入多个文件或整个文件夹批量处理。视频通过 FFmpeg 逐帧增强并保留原音轨。没有兼容显卡可使用 ONNX CPU，兼容的 NVIDIA 显卡可用 ONNX CUDA 或 TensorRT 加速。"
+    ],
+    "editionsTitle": "Steam 正式版与 GitHub 免费试用版",
+    "steamAction": "在 Steam 获取正式版",
+    "steamDesc": "Steam 正式版已上架，适用于 64 位 Windows 10 和 11。通过 Steam 安装，处理后的图片和视频无盲水印。",
+    "steamVersionsTitle": "在 Steam 中选择下载版本",
+    "steamVersionSteps": [
+      "在 Steam 库中右键点击 QualityScaler-Go，选择「属性」。",
+      "在左侧菜单点击「游戏版本及测试版」。",
+      "如需专用版本，勾选对应分支，Steam 就会下载该版本。"
+    ],
+    "trialAction": "在 GitHub 下载免费试用版",
+    "trialDesc": "在 GitHub Releases 下载 Windows 试用安装包，即可体验图片和视频增强。试用版会在处理后的文件中嵌入盲水印。"
+  }
+}

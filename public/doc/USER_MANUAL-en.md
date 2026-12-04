@@ -29,12 +29,20 @@
 
 ### 1.3 Editions
 
-QualityScaler-Go is available as a free trial and a full Steam edition. The Steam store page is public, with release planned for November 27, 2026.
+The QualityScaler-Go full version is now available on Steam. GitHub Releases provides the free trial.
 
 | Edition | Get it from | Difference |
 |---------|-------------|------------|
-| **Free Trial** | [GitHub Releases](https://github.com/Ling0727-ai/qs-go-website/releases/) | Try image and video processing for free. Processed output includes a blind watermark. Choose the hardware package that matches your GPU. |
-| **Steam Full Version** | [Steam Store](https://store.steampowered.com/app/5614770/) | Processed output has no blind watermark. Steam makes installation easier, and new versions are released on Steam first. |
+| **Steam Full Version** | [Get the full version on Steam](https://store.steampowered.com/app/5614770/QualityScalerGo/) | Install through Steam and export images and videos without a blind watermark. |
+| **Free Trial** | [Download the free trial from GitHub](https://github.com/Ling0727-ai/qs-go-website/releases/) | Try image and video processing for free. Processed output includes a blind watermark. Choose the package that matches your hardware. |
+
+**Choose a version in Steam**
+
+Steam installs the full branch by default. It lets you switch inference engines in the app. To install a hardware-specific version, follow these steps.
+
+1. In your Steam Library, right-click **QualityScaler-Go** and choose **Properties**.
+2. In the left sidebar, select **Game Versions & Betas**.
+3. Select the branch and Steam will download that version. See the [Version Selection Guide](#3-version-selection-guide) for hardware requirements.
 
 ### 1.2 Interface Overview
 
