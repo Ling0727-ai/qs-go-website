@@ -301,6 +301,9 @@ async function writePage(relativeDir, html) {
   const outputDir = join(distDir, relativeDir)
   await mkdir(outputDir, { recursive: true })
   await writeFile(join(outputDir, 'index.html'), html)
+  if (relativeDir) {
+    await writeFile(join(distDir, `${relativeDir}.html`), html)
+  }
 }
 
 async function writeIfChanged(path, content) {
