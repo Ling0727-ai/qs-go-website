@@ -10,6 +10,8 @@ const distDir = join(process.cwd(), 'dist')
 const publicDir = join(process.cwd(), 'public')
 const baseHtml = await readFile(join(distDir, 'index.html'), 'utf8')
 const homeContent = JSON.parse(await readFile(join(process.cwd(), 'src', 'home-content.json'), 'utf8'))
+const versionMeta = JSON.parse(await readFile(join(publicDir, 'version.json'), 'utf8'))
+const appVersion = versionMeta.version || 'v5.2.1'
 const { steamUrl, trialUrl, steamBranches } = homeContent
 const contentLastmod = '2026-12-04'
 const rootSources = ['index.html', 'src/App.vue', 'src/home-content.json', 'src/styles.css', 'scripts/prerender.mjs']
@@ -79,12 +81,20 @@ for (const page of rootPages) {
     name: 'QualityScaler-Go',
     applicationCategory: 'MultimediaApplication',
     operatingSystem: 'Windows 10, Windows 11',
+    softwareVersion: appVersion,
     inLanguage: page.lang,
     description: page.description,
     url: page.canonical,
     image: `${siteUrl}/miao.png`,
     screenshot: `${siteUrl}/pic/0801_RealESR_Gx4_InputR-50_OutputR-100.jpg`,
     downloadUrl: trialUrl,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+      url: trialUrl,
+    },
     featureList: [
       'Local image and video super-resolution',
       'Real-ESRGAN and BSRGAN restoration models',
@@ -181,8 +191,25 @@ await writeFile(join(distDir, '404.html'), notFound)
 
 function rootContent(lang) {
   const home = homeContent[lang]
+  const isEn = lang === 'en'
+  const headerNav = isEn
+    ? `<header><nav aria-label="Main navigation"><a href="/en/">QualityScaler-Go (${escapeHtml(appVersion)})</a> · <a href="#features">Architecture</a> · <a href="#pipeline">Pipeline</a> · <a href="#models">Models</a> · <a href="#download">Releases</a> · <a href="/en/doc/">User Manual</a> · <a href="/">中文</a></nav></header>`
+    : `<header><nav aria-label="主导航"><a href="/">QualityScaler-Go (${escapeHtml(appVersion)})</a> · <a href="#features">核心架构</a> · <a href="#pipeline">管线模式</a> · <a href="#models">模型矩阵</a> · <a href="#download">发行版本</a> · <a href="/doc/">中文手册</a> · <a href="/en/">English</a></nav></header>`
+
+  const heroImgAlt = isEn
+    ? 'QualityScaler-Go Real-ESRGAN x4 200% local AI image upscaling comparison'
+    : 'QualityScaler-Go Real-ESRGAN x4 本地 AI 图片放大 200% 效果对比'
+
   const intro = `
-    <section><h1>QualityScaler-Go | ${escapeHtml(home.title)}</h1><p>${escapeHtml(home.summary)}</p></section>
+    <section>
+      <h1>QualityScaler-Go | ${escapeHtml(home.title)}</h1>
+      <p>${escapeHtml(home.summary)}</p>
+      <p><a href="${steamUrl}">${escapeHtml(home.steamAction)}</a> · <a href="${trialUrl}">${escapeHtml(home.trialAction)}</a></p>
+      <figure>
+        <img src="/pic/0801_RealESR_Gx4_InputR-50_OutputR-100.jpg" alt="${escapeHtml(heroImgAlt)}" width="4080" height="2712" style="max-width: 100%; height: auto" />
+        <figcaption>${escapeHtml(heroImgAlt)}</figcaption>
+      </figure>
+    </section>
     <section id="features"><h2>${escapeHtml(home.featuresTitle)}</h2>${home.featuresIntro.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</section>
     <section id="download"><h2>${escapeHtml(home.editionsTitle)}</h2>
       <p>${escapeHtml(home.steamDesc)} <a href="${steamUrl}">${escapeHtml(home.steamAction)}</a></p>
@@ -192,25 +219,29 @@ function rootContent(lang) {
       <ul>${steamBranches.map(branch => `<li><code>${escapeHtml(branch.id)}</code> · ${escapeHtml(branch[lang])}</li>`).join('')}</ul>
     </section>`
 
-  if (lang === 'en') {
+  if (isEn) {
     return `
+      ${headerNav}
       <main id="top">
         ${intro}
+        <section id="pipeline"><h2>Memory and Disk Video Pipelines</h2><p>Stream decoded video frames through host memory for maximum throughput on constant-frame-rate (CFR) video, or stage intermediate frames on disk for variable-frame-rate (VFR) synchronization, checkpoint resume, and frame-level inspection. Supports CLI and Standalone WebUI via <code>QualityScaler-Go.exe --no-window</code> or <code>--server</code>, plus Winget and Scoop installation.</p></section>
         <section><h2>Choose an edition for your hardware</h2><p>TensorRT editions target supported NVIDIA GPUs for maximum throughput. ONNX CUDA editions use CUDA where TensorRT is unavailable, while ONNX CPU editions provide a no-GPU fallback. The application can automatically fall back when a preferred accelerator or model cannot run on the current machine.</p></section>
-        <section><h2>Models and processing controls</h2><p>Real-ESRGAN x4, Real-ESRGAN Anime, BSRGAN x2 and x4, Real-CUGAN v3 x2, x3 and x4, MSharpx4, RestoreFormer++, VQFR v2, Face DAT x4, SCUNet GAN, SCUNet PSNR, DeblurGAN v2, and IRCNN cover general restoration, anime, face enhancement, denoising, sharpening, and deblurring. Browse the <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">QualityScaler-Go model weights on Hugging Face</a>. The interface exposes model selection, scale, tile and VRAM-related controls, face enhancement, and memory or disk video-pipeline modes so that long videos can be balanced against available storage and GPU memory.</p></section>
+        <section id="models"><h2>Models and processing controls</h2><p>Real-ESRGAN x4, Real-ESRGAN Anime, BSRGAN x2 and x4, Real-CUGAN v3 x2, x3 and x4, MSharpx4, RestoreFormer++, VQFR v2, Face DAT x4, SCUNet GAN, SCUNet PSNR, DeblurGAN v2, and IRCNN cover general restoration, anime, face enhancement, denoising, sharpening, and deblurring. Browse the <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">QualityScaler-Go model weights on Hugging Face</a>. The interface exposes model selection, scale, tile and VRAM-related controls, face enhancement, and memory or disk video-pipeline modes so that long videos can be balanced against available storage and GPU memory.</p></section>
         <section><h2>Before downloading</h2><p>Review the installation requirements, edition guide, model descriptions, and troubleshooting steps in the manual. The source repository hosts the MIT license and tracks reproducible issues.</p></section>
-        <nav aria-label="Related QualityScaler-Go resources"><a href="/en/doc/">Read the complete user manual</a> · <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Browse model weights on Hugging Face</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go">Browse source code</a> · <a href="/" hreflang="zh-CN" lang="zh-CN">中文页面</a></nav>
-      </main>`
+      </main>
+      <footer><nav aria-label="Related QualityScaler-Go resources"><a href="/en/doc/">Read the complete user manual</a> · <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Browse model weights on Hugging Face</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go">Browse source code</a> · <a href="${steamUrl}">Steam Full Version</a> · <a href="/" hreflang="zh-CN" lang="zh-CN">中文页面</a></nav></footer>`
   }
 
   return `
+    ${headerNav}
     <main id="top">
       ${intro}
+      <section id="pipeline"><h2>Memory 内存直通与 Disk 磁盘视频管线</h2><p>Memory 内存管线不产生临时帧文件，适合常规恒定帧率（CFR）视频追求极限吞吐；Disk 磁盘管线将中间帧暂存到磁盘，支持任务断点恢复、逐帧排查与可变帧率（VFR）视频音画同步。支持通过 <code>QualityScaler-Go.exe --no-window</code> 或 <code>--server</code> 启动独立 WebUI，并支持 Winget 与 Scoop 包管理器安装。</p></section>
       <section><h2>按硬件选择加速版本</h2><p>TensorRT 版本面向兼容的 NVIDIA GPU，以获得更高吞吐；没有 TensorRT 环境时可选择 ONNX CUDA 版本；ONNX CPU 版本则提供不依赖独立显卡的回退方案。首选加速器或模型无法运行时，程序可自动回退以保持可用。</p></section>
-      <section><h2>模型与处理控制</h2><p>Real-ESRGAN x4、Real-ESRGAN Anime、BSRGAN x2 与 x4、Real-CUGAN v3 x2/x3/x4、MSharpx4、RestoreFormer++、VQFR v2、Face DAT x4、SCUNet GAN、SCUNet PSNR、DeblurGAN v2 和 IRCNN，覆盖通用图像修复、动漫增强、人脸修复、降噪、锐化与去模糊。可在 <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Hugging Face 查看 QualityScaler-Go 模型权重</a>。界面提供模型、倍率、分块和显存相关设置，以及人脸增强、内存/磁盘视频管线等选项，便于根据显存和存储空间平衡长视频处理。</p></section>
+      <section id="models"><h2>模型与处理控制</h2><p>Real-ESRGAN x4、Real-ESRGAN Anime、BSRGAN x2 与 x4、Real-CUGAN v3 x2/x3/x4、MSharpx4、RestoreFormer++、VQFR v2、Face DAT x4、SCUNet GAN、SCUNet PSNR、DeblurGAN v2 和 IRCNN，覆盖通用图像修复、动漫增强、人脸修复、降噪、锐化与去模糊。可在 <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">Hugging Face 查看 QualityScaler-Go 模型权重</a>。界面提供模型、倍率、分块和显存相关设置，以及人脸增强、内存/磁盘视频管线等选项，便于根据显存和存储空间平衡长视频处理。</p></section>
       <section><h2>下载前可查阅的资料</h2><p>用户手册说明安装要求、版本选择、模型用途和故障排查。源码仓库提供 MIT 许可证，也可以在仓库提交可复现的问题。</p></section>
-      <nav aria-label="QualityScaler-Go 相关资源"><a href="/doc/">阅读完整用户手册</a> · <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">在 Hugging Face 查看模型权重</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go">浏览源代码</a> · <a href="/en/" hreflang="en" lang="en">English</a></nav>
-    </main>`
+    </main>
+    <footer><nav aria-label="QualityScaler-Go 相关资源"><a href="/doc/">阅读完整用户手册</a> · <a href="https://huggingface.co/lingxin07/QualityScaler-Go_models">在 Hugging Face 查看模型权重</a> · <a href="https://github.com/Ling0727-ai/QualityScaler-go">浏览源代码</a> · <a href="${steamUrl}">Steam 正式版</a> · <a href="/en/" hreflang="en" lang="en">English</a></nav></footer>`
 }
 
 function renderMarkdown(markdown) {
