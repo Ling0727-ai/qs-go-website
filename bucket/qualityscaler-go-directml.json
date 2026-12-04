@@ -1,0 +1,19 @@
+{
+  "version": "5.2.1",
+  "description": "AI image and video quality scaler (DIRECTML edition).",
+  "homepage": "https://github.com/Ling0727-ai/qs-go-website",
+  "license": "Proprietary",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Ling0727-ai/qs-go-website/releases/download/v5.2.1/QualityScaler-Go-5.2.1-onnx-directml-win-amd64-wails.zip",
+      "hash": "feb6f23d77c68aa25e2cb0b0262b8f07c2107bd2de4bc0658eb671e04b399d1d"
+    }
+  },
+  "bin": "QualityScaler-Go.exe",
+  "shortcuts": [
+    [
+      "QualityScaler-Go.exe",
+      "QualityScaler-Go DIRECTML"
+    ]
+  ]
+}
